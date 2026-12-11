@@ -11,7 +11,12 @@ var ground = Path.GetFullPath(builder.Configuration["GroundFolder"] ?? "../groun
 builder.Services.AddMemoryCache();
 builder.Services.AddResponseCompression(o => o.EnableForHttps = true);
 builder.Services.AddHttpClient<AddressClient>().AddStandardResilienceHandler();
-builder.Services.AddHttpClient<ForecastClient>().AddStandardResilienceHandler();
+builder.Services.AddHttpClient<ForecastClient>().AddStandardResilienceHandler(o =>
+{
+    o.Retry.MaxRetryAttempts = 1;
+    o.AttemptTimeout.Timeout = TimeSpan.FromSeconds(4);
+    o.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(8);
+});
 builder.Services.AddSingleton(new TileStore(tiles));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddTransient<SunService>();

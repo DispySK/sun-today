@@ -22,10 +22,11 @@ function headline(day: Day, when: string, shown: number) {
   return `${start} about ${duration(shown)} ${when}`
 }
 
-function reason(day: Day) {
+function reason(day: Day, weather: boolean) {
+  if (day.clearSkyMinutes === 0) return 'The sun stays behind buildings all day on this floor.'
+  if (!weather) return `Best side: ${day.windows[0].side}. There is no weather forecast right now, so this is for a clear sky.`
   if (day.expectedMinutes > 0) return `Best side: ${day.windows[0].side}. With a clear sky it would be ${duration(day.clearSkyMinutes)}.`
-  if (day.clearSkyMinutes > 0) return `It’s the clouds. With a clear sky you would get ${duration(day.clearSkyMinutes)}.`
-  return 'The sun stays behind buildings all day on this floor.'
+  return `It’s the clouds. With a clear sky you would get ${duration(day.clearSkyMinutes)}.`
 }
 
 function useCountUp(target: number) {
@@ -82,7 +83,7 @@ export function Answer({ answer, floor, dayIndex, onFloor, onDay }: Props) {
             </select>
           </label>
           <h2 aria-label={headline(day, when, day.expectedMinutes)}>{headline(day, when, shown)}</h2>
-          <p className="reason">{reason(day)}</p>
+          <p className="reason">{reason(day, answer.weather)}</p>
           <p className={`now ${now.light}-light`} aria-live="polite">
             <b>{clock(player.sun.time)}</b> {now.text}
           </p>

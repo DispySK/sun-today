@@ -6,7 +6,7 @@ public record Home(string BuildingId, int? Year, int Floors, int Floor, float Gr
 public record Spot(string Side, float X, float Y, float Z);
 public record SunPoint(DateTimeOffset Time, float X, float Y, float Z, double Sunshine);
 public record Day(DateOnly Date, int ExpectedMinutes, int ClearSkyMinutes, IReadOnlyList<WindowDay> Windows, IReadOnlyList<SunPoint> Sun);
-public record SunAnswer(Address Address, Home Home, IReadOnlyList<Spot> Spots, IReadOnlyList<Day> Days);
+public record SunAnswer(Address Address, Home Home, IReadOnlyList<Spot> Spots, IReadOnlyList<Day> Days, bool Weather);
 
 public class SunService(AddressClient addresses, ForecastClient forecasts, TileStore tiles, TimeProvider clock)
 {
@@ -48,7 +48,8 @@ public class SunService(AddressClient addresses, ForecastClient forecasts, TileS
             address,
             new Home(home.Id, home.Year, home.Floors, floor, home.Ground),
             windows.Select(w => new Spot(w.Side, w.Spot.X, w.Spot.Y, w.Spot.Z)).ToList(),
-            days);
+            days,
+            forecast.Known);
     }
 
     private static IReadOnlyList<SunStep> PathOn(DateOnly date) =>
