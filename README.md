@@ -52,6 +52,18 @@ The map tiles are already in the repo. To rebuild them from the source data (dow
 cd tools && npm install && npm run tiles && npm run ground
 ```
 
+Or run everything in one container, then open http://localhost:8080:
+
+```bash
+docker build -t sun-today . && docker run --rm -p 8080:8080 -e BehindProxy=false sun-today
+```
+
+## Security
+
+- Per-IP rate limits (IPv6 grouped per /64): 20 sun answers, 60 searches and 800 map tiles per minute, with at most 4 sun answers calculated at once.
+- Strict Content Security Policy and other security headers.
+- The container runs as a non-root user.
+
 ## Checks
 
 ```bash

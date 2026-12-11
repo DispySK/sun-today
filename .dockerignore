@@ -1,0 +1,12 @@
+.git
+.github
+.env
+**/.env
+**/bin
+**/obj
+**/node_modules
+web/dist
+tools
+docs
+api.tests
+*.md
