@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/api.tests/">
+    <Project Path="api.tests/SunToday.Tests.csproj" />
+  </Folder>
+  <Folder Name="/api/">
+    <Project Path="api/SunToday.Api.csproj" />
+  </Folder>
+</Solution>

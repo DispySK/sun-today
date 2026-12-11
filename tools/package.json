@@ -1,0 +1,12 @@
+{
+  "name": "sun-today-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tiles": "node build-tiles.js", "ground": "node build-ground.js"
+  },
+  "dependencies": {
+    "earcut": "^3.0.0",
+    "flatgeobuf": "^4.0.0"
+  }
+}
