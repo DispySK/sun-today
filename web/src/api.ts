@@ -61,6 +61,7 @@ export interface SunAnswer {
   home: { buildingId: string; year: number | null; floors: number; floor: number; ground: number }
   spots: Spot[]
   days: Day[]
+  weather: boolean
 }
 
 async function get<T>(url: string, signal?: AbortSignal): Promise<T> {
