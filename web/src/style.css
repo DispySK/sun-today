@@ -401,15 +401,29 @@ h2 {
   cursor: grabbing;
 }
 
-.explore-panel {
+.explore-bottom {
   position: absolute;
   left: 50%;
-  bottom: 84px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   width: min(100% - 32px, 720px);
-  text-align: center;
-  font-size: 0.875rem;
   transform: translateX(-50%);
   pointer-events: none;
+}
+
+.explore-bottom .player {
+  position: static;
+  width: 100%;
+  transform: none;
+  pointer-events: auto;
+}
+
+.explore-panel {
+  text-align: center;
+  font-size: 0.875rem;
 }
 
 .explore-panel > * {
@@ -603,10 +617,6 @@ footer a {
 }
 
 @media (max-width: 560px) {
-  .explore-panel {
-    bottom: 124px;
-  }
-
   .days {
     grid-template-columns: 1fr;
   }

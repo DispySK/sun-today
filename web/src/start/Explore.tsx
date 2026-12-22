@@ -36,17 +36,19 @@ export default function Explore({ onChoose }: { onChoose: (address: Address) => 
       <Canvas flat shadows="percentage" frameloop="demand" dpr={slow ? 0.75 : [1, 1.5]} camera={camera} aria-label="3D map of Deventer">
         <Town sun={player.sun} pin={pin} onPick={pick} onSlow={() => setSlow(true)} />
       </Canvas>
-      <div className="explore-panel" aria-live="polite">
-        {picked ? (
-          <div>
-            <strong>{picked.name}</strong>
-            <button onClick={() => onChoose(picked)}>See its sun</button>
-          </div>
-        ) : (
-          <p>{message || 'Drag to move around Deventer, scroll or pinch to zoom, and click a house to check its sun.'}</p>
-        )}
+      <div className="explore-bottom">
+        <div className="explore-panel" aria-live="polite">
+          {picked ? (
+            <div>
+              <strong>{picked.name}</strong>
+              <button onClick={() => onChoose(picked)}>See its sun</button>
+            </div>
+          ) : (
+            <p>{message || 'Drag to move around Deventer, scroll or pinch to zoom, and click a house to check its sun.'}</p>
+          )}
+        </div>
+        <Player player={player} />
       </div>
-      <Player player={player} />
     </>
   )
 }
